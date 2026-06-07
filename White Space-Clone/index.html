@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitespace - Desktop Landing Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* ===========================
+           BASE PALETTE & TYPOGRAPHY
+        =========================== */
+        :root {
+            --primary-dark: #043873;
+            --secondary-blue: #4F9CF9;
+            --accent-yellow: #FFE492;
+            --text-dark: #212529;
+            --bg-light: #FFFFFF;
+            --bg-tint: #F4F7FA;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ===========================
+           DESKTOP CONTAINER CONSTRAINT
+        =========================== */
+        .desktop-container {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        /* ===========================
+           UTILITIES
+        =========================== */
+        .bg-dark-blue { background-color: var(--primary-dark); color: #ffffff; }
+        .bg-light-gray { background-color: var(--bg-tint); }
+        .text-yellow { color: var(--accent-yellow); }
+
+        .btn-custom-blue {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        .btn-custom-blue:hover {
+            background-color: #3b82db;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* ===========================
+           NAVBAR / BRAND LOGO
+        =========================== */
+        .brand-wrapper {
+            position: relative;
+            padding-left: 48px;
+            display: inline-flex;
+            align-items: center;
+            line-height: 29px;
+            text-decoration: none;
+        }
+        .logo-icon {
+            position: absolute;
+            width: 37px;
+            height: 29px;
+            left: 0px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* ===========================
+           HIGHLIGHT UNDERLINE
+        =========================== */
+        .highlight-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .highlight-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 6px;
+            background-color: var(--accent-yellow);
+            z-index: 1;
+        }
+
+        /* ===========================
+           MEDIA PLACEHOLDER
+        =========================== */
+        .media-placeholder {
+            background-color: #C4DEFD;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        /* ===========================
+           PRICING CARDS
+        =========================== */
+         .pricing-section { padding: 80px 0; background: #f8fafc; }
+        .pricing-title { font-size: 2.4rem; font-weight: 700; text-align: center; margin-bottom: 0.5rem; }
+        .pricing-sub   { text-align: center; color: #6c757d; font-size: 0.9rem; max-width: 560px; margin: 0 auto 3rem; }
+ 
+        .plan-card {
+            background: #fff;
+            border: 1px solid #e8edf2;
+            border-radius: 14px;
+            padding: 36px 30px;
+            height: 100%;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .plan-card.featured {
+            background: var(--primary-dark);
+            color: #fff;
+            border: none;
+            transform: scale(1.04);
+            box-shadow: 0 20px 50px rgba(4,56,115,0.18);
+        }
+        .plan-name   { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .plan-price  { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.3rem; }
+        .plan-desc   { font-size: 0.85rem; margin-bottom: 1.4rem; opacity: 0.75; }
+        .plan-card .plan-check { color: var(--secondary-blue); margin-right: 8px; }
+        .plan-card.featured .plan-check { color: var(--accent-yellow); }
+        .plan-card ul { list-style: none; padding: 0; margin: 0 0 1.8rem; font-size: 0.87rem; }
+        .plan-card ul li { margin-bottom: 10px; display: flex; align-items: flex-start; gap: 6px; line-height: 1.45; }
+        .btn-plan-outline {
+            border: 1.5px solid #ced4da;
+            background: transparent;
+            color: inherit;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-plan-outline:hover { border-color: #4F9CF9; color: #4F9CF9; }
+        .btn-plan-filled {
+            background: var(--secondary-blue);
+            color: #fff;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-plan-filled:hover { background: #3b82db; }
+
+        /* ===========================
+           TESTIMONIAL CARDS
+        =========================== */
+        .testimonial-card {
+            border-radius: 10px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.05);
+            padding: 40px;
+            background: white;
+        }
+        .testimonial-card.blue-card {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+
+        /* ===========================
+           APPS SECTION
+        =========================== */
+        .whitespace-apps-section {
+            background-color: #043873;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 0;
+        }
+        .whitespace-apps-section::before,
+        .whitespace-apps-section::after {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            opacity: 0.15;
+            background: radial-gradient(circle, transparent 30%, rgba(255,255,255,0.1) 31%, transparent 32%);
+            background-size: 80px 80px;
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+        .whitespace-apps-section::after {
+            background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.05) 40px, rgba(255,255,255,0.05) 80px);
+            transform: skewY(-10deg);
+        }
+
+        /* ===========================
+           APP HUB GRAPHIC
+        =========================== */
+        .app-hub-graphic {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 0 auto;
+        }
+        .orbit-ring {
+            position: absolute;
+            border: 2px dashed rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+        }
+        .ring-top  { top: 0; left: 60px; }
+        .ring-left { bottom: 20px; left: 0; }
+        .ring-right{ bottom: 20px; right: 0; }
+        .app-icon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 2;
+        }
+        .app-icon img, .app-icon i {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+        .icon-center  { width: 64px; height: 64px; top: 128px; left: 128px; background: #ffffff; font-size: 1.8rem; color: #4F9CF9; }
+        .icon-gmail   { top: -10px; left: 135px; color: #EA4335; }
+        .icon-slack   { top: 100px; right: 25px; color: #4A154B; }
+        .icon-drive   { bottom: 50px; right: -5px; }
+        .icon-cal     { bottom: -15px; left: 135px; color: #1A73E8; }
+        .icon-outlook { bottom: 60px; left: -15px; color: #0078D4; }
+        .icon-dropbox { top: 100px; left: 25px; color: #0061FE; }
+
+        /* ===========================
+           APPS SECTION TYPOGRAPHY
+        =========================== */
+        .whitespace-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .whitespace-desc {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+            max-width: 570px;
+        }
+        .btn-whitespace {
+            background-color: #4F9CF9;
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background-color 0.2s ease;
+        }
+        .btn-whitespace:hover {
+            background-color: #3b86e0;
+            color: #ffffff;
+        }
+
+        /* ===========================
+           SPONSOR LOGOS
+        =========================== */
+        .sponsor-logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        /* ===========================
+           AVATAR
+        =========================== */
+        .avatar-wrapper {
+            width: 70px;
+            height: 70px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+        .avatar-wrapper img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ===========================
+           FOOTER
+        =========================== */
+        footer a {
+            color: #f8f9fa;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        footer a:hover { color: var(--accent-yellow); }
+
+        /* ===================================================
+           RESPONSIVE BREAKPOINTS
+           1920px → 1440px → 1152px → 768px (tablet) → 328px
+        =================================================== */
+
+        /* ---- 1920px (large desktop) ---- */
+        @media (min-width: 1920px) {
+            .desktop-container { max-width: 1920px; }
+            .container { max-width: 1600px; }
+            .whitespace-title { font-size: 4rem; }
+            .display-4 { font-size: 3.8rem !important; }
+            .display-5 { font-size: 3rem !important; }
+            .media-placeholder { min-height: 520px; }
+            .app-hub-graphic { width: 420px; height: 420px; }
+            .orbit-ring { width: 260px; height: 260px; }
+            .ring-top  { top: 0; left: 80px; }
+            .ring-left { bottom: 30px; left: 0; }
+            .ring-right{ bottom: 30px; right: 0; }
+            .icon-center { top: 178px; left: 178px; }
+            .icon-gmail  { top: -10px; left: 185px; }
+            .icon-slack  { top: 140px; right: 25px; }
+            .icon-drive  { bottom: 60px; right: -5px; }
+            .icon-cal    { bottom: -15px; left: 185px; }
+            .icon-outlook{ bottom: 80px; left: -15px; }
+            .icon-dropbox{ top: 140px; left: 25px; }
+            .pricing-card { padding: 50px 40px; }
+            .testimonial-card { padding: 50px; }
+        }
+
+        /* ---- 1440px (standard desktop) ---- */
+        @media (min-width: 1440px) and (max-width: 1919px) {
+            .container { max-width: 1320px; }
+            .whitespace-title { font-size: 3.5rem; }
+            .media-placeholder { min-height: 460px; }
+        }
+
+        /* ---- 1152px (small desktop / large tablet landscape) ---- */
+        @media (min-width: 1152px) and (max-width: 1439px) {
+            .container { max-width: 1080px; }
+            .whitespace-title { font-size: 2.8rem; }
+            .media-placeholder { min-height: 400px; }
+            .app-hub-graphic { width: 280px; height: 280px; }
+            .orbit-ring { width: 180px; height: 180px; }
+            .ring-top  { top: 0; left: 50px; }
+            .ring-left { bottom: 15px; left: 0; }
+            .ring-right{ bottom: 15px; right: 0; }
+            .icon-center { top: 108px; left: 108px; }
+            .icon-gmail  { top: -10px; left: 115px; }
+            .icon-slack  { top: 80px; right: 15px; }
+            .icon-drive  { bottom: 40px; right: -5px; }
+            .icon-cal    { bottom: -15px; left: 115px; }
+            .icon-outlook{ bottom: 50px; left: -15px; }
+            .icon-dropbox{ top: 80px; left: 15px; }
+        }
+
+        /* ---- 768px (tablet portrait) ---- */
+        @media (max-width: 991px) and (min-width: 768px) {
+            /* Navbar */
+            .navbar-nav { gap: 0.5rem !important; }
+            .navbar-nav .nav-link { font-size: 0.9rem; padding: 0.4rem 0.5rem !important; }
+            .btn-custom-blue { padding: 8px 16px; font-size: 0.85rem; }
+
+            /* Hero */
+            .display-4 { font-size: 2.4rem !important; }
+            .display-5 { font-size: 2rem !important; }
+            .media-placeholder { min-height: 300px; }
+
+            /* Feature rows: stack nicely on tablet */
+            .row.align-items-center > [class*="col-lg-6"] { flex: 0 0 100%; max-width: 100%; }
+
+            /* Apps hub - center + smaller */
+            .whitespace-apps-section { padding: 60px 0; }
+            .whitespace-title { font-size: 2rem; }
+            .whitespace-desc { font-size: 0.95rem; max-width: 100%; }
+            .app-hub-graphic { width: 260px; height: 260px; margin-bottom: 2rem; }
+            .orbit-ring { width: 160px; height: 160px; }
+            .ring-top  { top: 0; left: 50px; }
+            .ring-left { bottom: 10px; left: 0; }
+            .ring-right{ bottom: 10px; right: 0; }
+            .icon-center { width: 50px; height: 50px; top: 105px; left: 105px; font-size: 1.4rem; }
+            .icon-gmail  { top: -8px; left: 110px; width: 40px; height: 40px; }
+            .icon-slack  { top: 80px; right: 10px; width: 40px; height: 40px; }
+            .icon-drive  { bottom: 30px; right: -5px; width: 40px; height: 40px; }
+            .icon-cal    { bottom: -10px; left: 110px; width: 40px; height: 40px; }
+            .icon-outlook{ bottom: 45px; left: -10px; width: 40px; height: 40px; }
+            .icon-dropbox{ top: 80px; left: 10px; width: 40px; height: 40px; }
+            .app-icon img, .app-icon i { width: 22px; height: 22px; }
+
+            /* Pricing */
+            .pricing-card.active { transform: scale(1.02); }
+            .pricing-card { padding: 30px 20px; }
+
+            /* Testimonials */
+            .testimonial-card { padding: 28px; }
+
+            /* Sponsors */
+            .d-flex.flex-wrap.justify-content-between { justify-content: center !important; gap: 1.5rem !important; }
+
+            /* Footer */
+            footer .col-md-3, footer .col-md-2 { flex: 0 0 50%; max-width: 50%; margin-bottom: 1.5rem; }
+        }
+
+        /* ---- 328px (mobile) ---- */
+        @media (max-width: 767px) {
+            /* Navbar */
+            .navbar { padding: 0.75rem 0; }
+            .brand-wrapper { font-size: 1rem; }
+            .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+            .navbar-toggler-icon { filter: invert(1); }
+            #navbarNav { padding: 1rem 0; }
+            .navbar-nav { flex-direction: column; gap: 0 !important; }
+            .navbar-nav .nav-item { width: 100%; text-align: left; }
+            .navbar-nav .nav-link { padding: 0.6rem 0 !important; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .navbar-nav .btn-warning,
+            .navbar-nav .btn-custom-blue { width: 100%; margin-top: 0.5rem; text-align: center; }
+
+            /* Hero */
+            section.bg-dark-blue.py-5 .display-4,
+            .display-4 { font-size: 1.85rem !important; }
+            .display-5 { font-size: 1.6rem !important; }
+            .lead { font-size: 0.95rem; }
+            .media-placeholder { min-height: 200px; margin-top: 1.5rem; }
+
+            /* Feature sections */
+            section.py-5 .row { row-gap: 2rem !important; }
+            .row.flex-lg-row-reverse > [class*="col-lg-6"]:first-child { order: 2; }
+            .row.flex-lg-row-reverse > [class*="col-lg-6"]:last-child  { order: 1; }
+            .btn-custom-blue { width: 100%; text-align: center; padding: 12px 20px; }
+
+            /* Work-everywhere banner */
+            section.bg-dark-blue.py-5.text-center h2 { font-size: 1.6rem !important; }
+
+            /* Apps section */
+            .whitespace-apps-section { padding: 50px 0; }
+            .whitespace-title { font-size: 1.6rem; }
+            .whitespace-desc { font-size: 0.9rem; max-width: 100%; }
+            .app-hub-graphic { width: 220px; height: 220px; margin: 0 auto 2rem; }
+            .orbit-ring { width: 135px; height: 135px; }
+            .ring-top  { top: 0; left: 42px; }
+            .ring-left { bottom: 10px; left: 0; }
+            .ring-right{ bottom: 10px; right: 0; }
+            .icon-center { width: 44px; height: 44px; top: 88px; left: 88px; font-size: 1.2rem; }
+            .icon-gmail  { top: -8px; left: 90px; width: 36px; height: 36px; }
+            .icon-slack  { top: 68px; right: 8px; width: 36px; height: 36px; }
+            .icon-drive  { bottom: 24px; right: -4px; width: 36px; height: 36px; }
+            .icon-cal    { bottom: -10px; left: 90px; width: 36px; height: 36px; }
+            .icon-outlook{ bottom: 36px; left: -8px; width: 36px; height: 36px; }
+            .icon-dropbox{ top: 68px; left: 8px; width: 36px; height: 36px; }
+            .app-icon img, .app-icon i { width: 20px; height: 20px; }
+            .btn-whitespace { width: 100%; text-align: center; }
+
+            /* Pricing */
+            .pricing-card.active { transform: scale(1); }
+            .pricing-card { padding: 28px 20px; margin-bottom: 1rem; }
+
+            /* Testimonials */
+            .testimonial-card { padding: 24px; }
+
+            /* Sponsors: scrollable row on small screens */
+            .sponsor-scroll-wrapper {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                white-space: nowrap;
+                padding-bottom: 8px;
+            }
+            .sponsor-scroll-wrapper .d-flex { flex-wrap: nowrap !important; justify-content: flex-start !important; }
+            .sponsor-scroll-wrapper .d-flex > div { display: inline-flex !important; }
+
+            /* CTA section */
+            section.bg-dark-blue.py-5.text-center .display-4 { font-size: 1.75rem !important; }
+
+            /* Footer */
+            footer .row.g-4 > div { flex: 0 0 100%; max-width: 100%; }
+            footer .d-flex.flex-wrap { flex-direction: column; gap: 0.5rem; text-align: center; }
+            footer .d-flex.gap-3 { justify-content: center; }
+        }
+
+        /* Extra narrow (≤ 375px) fine-tuning */
+        @media (max-width: 375px) {
+            .display-4 { font-size: 1.6rem !important; }
+            .display-5 { font-size: 1.4rem !important; }
+            .whitespace-title { font-size: 1.4rem; }
+            .app-hub-graphic { width: 200px; height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="desktop-container">
+
+    <!-- ========================= NAVBAR ========================= -->
+    <nav class="navbar navbar-expand-lg bg-dark-blue py-3">
+        <div class="container py-2">
+            <a class="navbar-brand text-white fw-bold brand-wrapper" href="#">
+                <svg class="logo-icon" width="37" height="29" viewBox="0 0 37 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_9_316)">
+                        <path d="M0 2.36525V9.1182C0 11.1749 2.50611 12.2719 4.03763 10.8322L11.3471 4.0792C12.9483 2.6052 11.904 0 9.71119 0H2.40169C1.07902 0 0 1.06265 0 2.36525Z" fill="white"/>
+                        <path d="M34.5983 0H27.2888C25.1308 0 24.0517 2.6052 25.6529 4.0792L32.9624 10.8322C34.4939 12.2376 37 11.1749 37 9.1182V2.36525C37 1.06265 35.921 0 34.5983 0Z" fill="white"/>
+                        <path d="M20.1533 16.4884L32.9624 28.3489C34.4939 29.7543 37 28.6917 37 26.6349V19.8134C37 19.1621 36.7215 18.5451 36.2342 18.0995L20.1533 3.18814C19.2135 2.33117 17.7865 2.33117 16.8467 3.18814L0.765757 18.0995C0.278457 18.5451 0 19.1621 0 19.8134V26.6349C0 28.6917 2.50611 29.7886 4.03763 28.3489L16.8467 16.4884C17.7865 15.6314 19.2135 15.6314 20.1533 16.4884Z" fill="white"/>
+                    </g>
+                    <defs>
+                        <clipPath id="clip0_9_316">
+                            <rect width="37" height="29" fill="white"/>
+                        </clipPath>
+                    </defs>
+                </svg> whitespace
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-4">
+                    <li class="nav-item"><a class="nav-link text-white" href="#">Products</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#">Solutions</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#">Resources</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="#">Pricing</a></li>
+                    <li class="nav-item"><button class="btn btn-warning px-4 py-2 fw-bold" style="background-color: var(--accent-yellow); border: none;">Login</button></li>
+                    <li class="nav-item"><button class="btn btn-custom-blue">Try Whitespace Free <i class="fas fa-arrow-right ms-2"></i></button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================= HERO ========================= -->
+    <section class="bg-dark-blue py-5">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-12 col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Get More Done with <span class="text-white">whitespace</span></h1>
+                    <p class="lead text-white-50 mb-5">Project management software that enables your teams to collaborate, plan, analyze and manage everyday tasks entirely in one system context.</p>
+                    <button class="btn btn-custom-blue px-4 py-3">Try Whitespace Free <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="media-placeholder" style="min-height:400px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= PROJECT MANAGEMENT ========================= -->
+    <section class="py-5 bg-white">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-12 col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">Project <span class="highlight-underline">Management</span></h2>
+                    <p class="text-muted mb-4">Images, videos, PDFs and audio files are supported. Create math expressions and diagrams directly from the app. Take photos with the mobile app and save them directly to a note.</p>
+                    <button class="btn btn-custom-blue">Get Started <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="media-placeholder" style="min-height:380px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= WORK TOGETHER ========================= -->
+    <section class="py-5 bg-white">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+                <div class="col-12 col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">Work <span class="highlight-underline">together</span></h2>
+                    <p class="text-muted mb-4">With whitespace, cross-functional teams can collaborate closely in real time. Share updates cleanly, keep historical logs, and establish singular sources of operational truth effortlessly.</p>
+                    <button class="btn btn-custom-blue">Try it now <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6 text-center">
+                    <img src="images/Collabration Map.png" class="img-fluid w-100" alt="Collaboration Graphic">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= EXTENSION ========================= -->
+    <section class="bg-dark-blue py-5">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-12 col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">Use as <span class="highlight-underline">Extension</span></h2>
+                    <p class="text-white-50 mb-4">Customize your workflow layout precisely how you need it. Use our rich extension Marketplace to hook right up into modern web engines seamlessly.</p>
+                    <button class="btn btn-custom-blue">Let's Go <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="media-placeholder" style="min-height:380px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= CUSTOMISE ========================= -->
+    <section class="py-5 bg-white">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse">
+                <div class="col-12 col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">Customise it to <span class="highlight-underline">your needs</span></h2>
+                    <p class="text-muted mb-4">Customise the app with plugins, visual styling configurations, and dynamic integrations designed explicitly to streamline everyday administrative efforts.</p>
+                    <button class="btn btn-custom-blue">Let's Go <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="media-placeholder" style="min-height:380px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= PRICING ========================= -->
+    <section class="pricing-section">
+    <div class="container">
+        <h2 class="pricing-title">Choose <span class="highlight-underline">Your Plan</span></h2>
+        <p class="pricing-sub">Whether you want to get organized, keep your personal life on track, or boost workplace productivity, Evernote has the right plan for you.</p>
+        <div class="row g-4 align-items-stretch justify-content-center">
+            <!-- Free -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="plan-card">
+                    <p class="plan-name">Free</p>
+                    <p class="plan-price">$0</p>
+                    <p class="plan-desc">Capture ideas and find them quickly</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle plan-check"></i> Sync unlimited devices</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 10 GB monthly uploads</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 200 MB max. note size</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Customize Home dashboard and access extra widgets</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Connect primary Google Calendar account</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Add due dates, reminders, and notifications to your tasks</li>
+                    </ul>
+                    <button class="btn-plan-outline">Get Started</button>
+                </div>
+            </div>
+            <!-- Personal (featured) -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="plan-card featured">
+                    <p class="plan-name">Personal</p>
+                    <p class="plan-price" style="color:var(--accent-yellow);">$11.99</p>
+                    <p class="plan-desc">Keep home and family on track</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle plan-check"></i> Sync unlimited devices</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 10 GB monthly uploads</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 200 MB max. note size</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Customize Home dashboard and access extra widgets</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Connect primary Google Calendar account</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Add due dates, reminders, and notifications to your tasks</li>
+                    </ul>
+                    <button class="btn-plan-filled">Get Started</button>
+                </div>
+            </div>
+            <!-- Organization -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="plan-card">
+                    <p class="plan-name">Organization</p>
+                    <p class="plan-price">$49.99</p>
+                    <p class="plan-desc">Capture ideas and find them quickly</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle plan-check"></i> Sync unlimited devices</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 10 GB monthly uploads</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> 200 MB max. note size</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Customize Home dashboard and access extra widgets</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Connect primary Google Calendar account</li>
+                        <li><i class="fas fa-check-circle plan-check"></i> Add due dates, reminders, and notifications to your tasks</li>
+                    </ul>
+                    <button class="btn-plan-outline">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- ========================= WORK EVERYWHERE ========================= -->
+    <section class="bg-dark-blue py-5 text-center">
+        <div class="container py-4 py-lg-5">
+            <h2 class="display-5 fw-bold mb-4">Your work, everywhere <span class="highlight-underline">you are</span></h2>
+            <p class="mx-auto text-white-50 mb-5" style="max-width: 700px;">Access your structural documentation notes directly from any desktop device native app ecosystem or standard responsive web interface instantly.</p>
+            <button class="btn btn-custom-blue">Try status check <i class="fas fa-arrow-right ms-2"></i></button>
+        </div>
+    </section>
+
+    <!-- ========================= 100% YOUR DATA ========================= -->
+    <section class="py-5 bg-white">
+        <div class="container py-4 py-lg-5">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-12 col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">100% <span class="highlight-underline">your data</span></h2>
+                    <p class="text-muted mb-4">The integrity of local data pipelines belongs solely to you. We execute zero monetization tracking loops over structural information configurations.</p>
+                    <button class="btn btn-custom-blue">Read More <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+                <div class="col-12 col-lg-6 text-center">
+                    <img src="images/security.png" class="img-fluid w-100" style="max-width: 600px;" alt="Data Security Graphic">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= SPONSORS ========================= -->
+    <section class="py-5 bg-white border-top">
+        <div class="container py-4 text-center">
+            <h3 class="fw-bold mb-5 text-center">Our <span class="highlight-underline">sponsors</span></h3>
+            <div class="sponsor-scroll-wrapper">
+                <div class="d-flex flex-wrap justify-content-between align-items-center w-100 px-2 gap-4">
+
+                    <!-- Apple -->
+                    <div class="d-flex align-items-center m-2">
+                        <svg width="30" height="36" viewBox="0 0 56 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M46.3673 39.6166C44.4968 30.2028 53.4321 24.6817 53.4321 24.6817C53.4321 24.6817 49.9508 19.6451 44.1 18.3493C38.2521 17.0508 35.3252 18.6732 32.4041 19.8901C29.4802 21.1099 28.0211 21.1099 28.0211 21.1099C23.8016 21.1099 20.717 16.6422 12.6777 18.6762C7.13915 20.0739 1.30867 26.4676 0.255239 34.0985C-0.798195 41.7323 1.47507 51.4729 5.85804 59.0222C10.241 66.5772 14.7058 69.4165 17.8748 69.4982C21.0439 69.5769 24.2072 67.2279 28.0211 66.6559C31.8381 66.0898 34.1871 68.0392 37.931 69.0926C41.6603 70.1432 42.9677 69.1685 47.2631 65.515C51.5702 61.8614 55.4689 51.3826 55.4689 51.3826C55.4689 51.3826 48.2378 49.0362 46.3673 39.6166Z" fill="black"/>
+                            <path d="M38.0856 12.259C42.2293 8.03665 40.8258 1.5 40.8258 1.5C40.8258 1.5 35.0071 2.52137 31.1084 6.57751C27.2127 10.6366 27.8576 17.0477 27.8576 17.0477C27.8576 17.0477 33.9418 16.4787 38.0856 12.259Z" fill="black"/>
+                        </svg>
+                    </div>
+
+                    <!-- Microsoft -->
+                    <div class="d-flex align-items-center m-2">
+                        <svg width="145" height="34" viewBox="271 4 288 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M558.647 32.5491V27.4444H552.379V19.5085L552.168 19.5742L546.281 21.396L546.165 21.4316V27.4444H536.873V24.0949C536.873 22.5351 537.218 21.3415 537.897 20.5455C538.572 19.759 539.537 19.3591 540.769 19.3591C541.654 19.3591 542.57 19.57 543.493 19.9859L543.724 20.0903V14.7144L543.615 14.6739C542.755 14.3611 541.584 14.2036 540.134 14.2036C538.306 14.2036 536.645 14.606 535.196 15.4034C533.746 16.202 532.606 17.342 531.807 18.7914C531.011 20.2391 530.607 21.9112 530.607 23.7616V27.4444H526.243V32.5491H530.607V54.0543H536.873V32.5491H546.165V46.2153C546.165 51.8436 548.79 54.6959 553.967 54.6959C554.817 54.6959 555.713 54.5951 556.627 54.3977C557.558 54.1949 558.191 53.9925 558.565 53.7763L558.647 53.7269V48.575L558.392 48.7454C558.052 48.9746 557.629 49.1618 557.132 49.3011C556.634 49.4429 556.217 49.5139 555.895 49.5139C554.682 49.5139 554.785 49.1835 553.228 48.5312C552.665 47.873 552.379 46.7221 552.379 45.1121V32.5491H558.647ZM512.252 49.5148C509.977 49.5148 508.185 48.7522 506.921 47.25C505.65 45.7402 505.006 43.5877 505.006 40.8528C505.006 38.0312 505.65 35.8228 506.922 34.2863C508.186 32.76 509.962 31.9853 512.2 31.9853C514.373 31.9853 516.102 32.7251 517.341 34.1855C518.586 35.6535 519.218 37.8442 519.218 40.6986C519.218 43.5882 518.624 45.8078 517.452 47.2926C516.289 48.7662 514.539 49.5148 512.252 49.5148ZM512.53 26.8034C508.191 26.8034 504.746 28.0891 502.288 30.6249C499.833 33.1609 498.588 36.6705 498.588 41.0569C498.588 45.2232 499.803 48.5744 502.2 51.0159C504.598 53.4582 507.86 54.6953 511.896 54.6953C516.101 54.6953 519.479 53.3916 521.934 50.8207C524.39 48.2526 525.634 44.7762 525.634 40.4923C525.634 36.2608 524.467 32.8846 522.163 30.4595C519.859 28.0332 516.617 26.8034 512.53 26.8034ZM488.487 26.8034C485.535 26.8034 483.094 27.5668 481.229 29.0721C479.353 30.5864 478.401 32.5724 478.401 34.9757C478.401 36.2249 478.607 37.3345 479.011 38.2757C479.418 39.22 480.047 40.0514 480.883 40.7492C481.713 41.4413 482.994 42.1663 484.692 42.9039C486.119 43.4978 487.183 44.0001 487.859 44.396C488.52 44.7841 488.989 45.1741 489.253 45.554C489.511 45.9258 489.641 46.4346 489.641 47.0624C489.641 48.8502 488.318 49.72 485.594 49.72C484.583 49.72 483.431 49.5066 482.169 49.086C480.915 48.6718 479.732 48.0651 478.661 47.2873L478.401 47.0986V53.1993L478.496 53.2442C479.383 53.6581 480.501 54.0071 481.818 54.2817C483.133 54.5566 484.327 54.6964 485.365 54.6964C488.568 54.6964 491.147 53.9293 493.028 52.415C494.922 50.8904 495.882 48.8575 495.882 46.3711C495.882 44.5774 495.365 43.0393 494.347 41.7988C493.335 40.5684 491.58 39.4388 489.132 38.4403C487.181 37.6485 485.931 36.9911 485.416 36.4866C484.919 35.9991 484.666 35.3098 484.666 34.4368C484.666 33.663 484.978 33.043 485.617 32.5409C486.262 32.0364 487.159 31.7797 488.284 31.7797C489.328 31.7797 490.396 31.9465 491.458 32.2734C492.519 32.6002 493.451 33.0379 494.23 33.5734L494.486 33.7503V27.9633L494.387 27.9206C493.669 27.6092 492.723 27.3427 491.573 27.1265C490.428 26.9117 489.39 26.8034 488.487 26.8034ZM462.068 49.5148C459.795 49.5148 458.001 48.7522 456.738 47.25C455.466 45.7402 454.823 43.5882 454.823 40.8528C454.823 38.0312 455.467 35.8228 456.739 34.2863C458.002 32.76 459.778 31.9853 462.018 31.9853C464.189 31.9853 465.919 32.7251 467.158 34.1855C468.403 35.6535 469.035 37.8442 469.035 40.6986C469.035 43.5882 468.44 45.8078 467.269 47.2926C466.105 48.7662 464.356 49.5148 462.068 49.5148ZM462.347 26.8034C458.008 26.8034 454.561 28.0891 452.106 30.6249C449.65 33.1609 448.405 36.6705 448.405 41.0569C448.405 45.2249 449.621 48.5744 452.018 51.0159C454.415 53.4582 457.677 54.6953 461.713 54.6953C465.918 54.6953 469.296 53.3916 471.752 50.8207C474.207 48.2526 475.452 44.7762 475.452 40.4923C475.452 36.2608 474.284 32.8846 471.98 30.4595C469.675 28.0332 466.434 26.8034 462.347 26.8034ZM438.894 32.0527V27.4444H432.705V54.0537H438.894V40.442C438.894 38.1275 439.413 36.226 440.437 34.7898C441.448 33.3707 442.795 32.6516 444.44 32.6516C444.997 32.6516 445.623 32.7445 446.301 32.9284C446.971 33.1112 447.457 33.3097 447.744 33.5187L448.004 33.7093V27.3989L447.904 27.3554C447.327 27.1077 446.512 26.9828 445.48 26.9828C443.925 26.9828 442.533 27.4882 441.341 28.4833C440.295 29.358 439.538 30.5572 438.96 32.0527H438.894ZM421.622 26.8034C418.783 26.8034 416.25 27.4191 414.096 28.633C411.937 29.8496 410.268 31.5866 409.132 33.7952C408.001 35.9986 407.427 38.5722 407.427 41.4424C407.427 43.9566 407.984 46.2638 409.084 48.2973C410.185 50.3341 411.743 51.9276 413.715 53.0328C415.685 54.1365 417.961 54.6961 420.481 54.6961C423.423 54.6961 425.934 54.1014 427.947 52.9286L428.029 52.8814V47.1469L427.768 47.339C426.856 48.0109 425.837 48.5472 424.741 48.9336C423.647 49.3196 422.649 49.5148 421.775 49.5148C419.346 49.5148 417.397 48.7463 415.982 47.2311C414.564 45.7141 413.845 43.5837 413.845 40.9031C413.845 38.2055 414.595 36.0205 416.072 34.4082C417.546 32.8007 419.499 31.9853 421.877 31.9853C423.911 31.9853 425.894 32.6819 427.769 34.0578L428.029 34.2484V28.2062L427.945 28.1584C427.239 27.7589 426.276 27.4289 425.081 27.1788C423.892 26.9291 422.728 26.8034 421.622 26.8034ZM403.165 27.4447H396.976V54.0537H403.165V27.4447ZM400.134 16.109C399.115 16.109 398.227 16.4597 397.497 17.1547C396.764 17.8516 396.392 18.7291 396.392 19.7646C396.392 20.7838 396.759 21.6453 397.485 22.3237C398.207 23.0001 399.098 23.3429 400.134 23.3429C401.17 23.3429 402.064 23.0001 402.794 22.3248C403.529 21.6453 403.901 20.7841 403.901 19.7646C403.901 18.7653 403.539 17.8968 402.824 17.1828C402.111 16.4701 401.205 16.109 400.134 16.109ZM384.692 25.4814V54.0537H391.008V16.9236H382.266L371.155 44.5027L360.372 16.9236H351.274V54.0534H357.21V25.4786H357.413L368.8 54.0537H373.279L384.488 25.4814H384.692Z" fill="#706D6E"/>
+                            <path d="M300.762 33.9621H271.647V4.5166H300.762V33.9621Z" fill="#F1511B"/>
+                            <path d="M332.908 33.9614H303.793V4.51587H332.908V33.9614Z" fill="#80CC28"/>
+                            <path d="M300.761 66.4841H271.647V37.0388H300.761V66.4841Z" fill="#00ADEF"/>
+                            <path d="M332.908 66.4841H303.793V37.0388H332.908V66.4841Z" fill="#FBBC09"/>
+                        </svg>
+                    </div>
+
+                    <!-- Slack -->
+                    <div class="d-flex align-items-center m-2">
+                        <svg width="130" height="34" viewBox="774 0 280 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M864.505 55.626L867.991 47.5757C871.758 50.3709 876.762 51.8245 881.71 51.8245C885.365 51.8245 887.67 50.4268 887.67 48.3024C887.614 42.3764 865.798 47.0166 865.63 32.1457C865.573 24.5985 872.32 18.7843 881.879 18.7843C887.557 18.7843 893.236 20.182 897.284 23.3686L894.023 31.5867C890.312 29.2386 885.702 27.5615 881.316 27.5615C878.336 27.5615 876.369 28.9591 876.369 30.7481C876.425 36.5623 898.409 33.3757 898.634 47.5757C898.634 55.2906 892.055 60.7134 882.61 60.7134C875.694 60.7134 869.34 59.0922 864.505 55.626ZM998.264 44.6686C996.521 47.6875 993.26 49.756 989.493 49.756C983.927 49.756 979.429 45.2835 979.429 39.7489C979.429 34.2142 983.927 29.7418 989.493 29.7418C993.26 29.7418 996.521 31.8103 998.264 34.8292L1007.88 29.5182C1004.28 23.1449 997.365 18.7843 989.493 18.7843C977.854 18.7843 968.409 28.1764 968.409 39.7489C968.409 51.3213 977.854 60.7134 989.493 60.7134C997.421 60.7134 1004.28 56.4087 1007.88 49.9796L998.264 44.6686ZM903.469 1.39771H915.501V59.9308H903.469V1.39771ZM1012.6 1.39771V59.9308H1024.63V42.3764L1038.91 59.9308H1054.32L1036.16 39.078L1052.97 19.6229H1038.24L1024.63 35.7796V1.39771H1012.6ZM951.26 44.7804C949.517 47.6316 945.919 49.756 941.871 49.756C936.304 49.756 931.806 45.2835 931.806 39.7489C931.806 34.2142 936.304 29.7418 941.871 29.7418C945.919 29.7418 949.517 31.978 951.26 34.8851V44.7804ZM951.26 19.6229V24.3749C949.292 21.0764 944.401 18.7843 939.284 18.7843C928.714 18.7843 920.393 28.0646 920.393 39.693C920.393 51.3213 928.714 60.7134 939.284 60.7134C944.401 60.7134 949.292 58.4213 951.26 55.1229V59.8749H963.292V19.6229H951.26Z" fill="black"/>
+                            <path d="M790.12 44.7243C790.12 48.8054 786.803 52.1038 782.698 52.1038C778.594 52.1038 775.277 48.8054 775.277 44.7243C775.277 40.6431 778.594 37.3447 782.698 37.3447H790.12V44.7243ZM793.831 44.7243C793.831 40.6431 797.148 37.3447 801.252 37.3447C805.357 37.3447 808.674 40.6431 808.674 44.7243V63.1731C808.674 67.2542 805.357 70.5526 801.252 70.5526C797.148 70.5526 793.831 67.2542 793.831 63.1731V44.7243Z" fill="#E01E5A"/>
+                            <path d="M801.252 15.0945C797.148 15.0945 793.83 11.7961 793.83 7.71498C793.83 3.63387 797.148 0.335449 801.252 0.335449C805.357 0.335449 808.674 3.63387 808.674 7.71498V15.0945H801.252ZM801.252 18.8402C805.357 18.8402 808.674 22.1386 808.674 26.2197C808.674 30.3008 805.357 33.5992 801.252 33.5992H782.642C778.537 33.5992 775.22 30.3008 775.22 26.2197C775.22 22.1386 778.537 18.8402 782.642 18.8402H801.252Z" fill="#36C5F0"/>
+                            <path d="M830.995 26.2197C830.995 22.1386 834.312 18.8402 838.417 18.8402C842.521 18.8402 845.838 22.1386 845.838 26.2197C845.838 30.3008 842.521 33.5992 838.417 33.5992H830.995V26.2197ZM827.284 26.2197C827.284 30.3008 823.967 33.5992 819.863 33.5992C815.758 33.5992 812.441 30.3008 812.441 26.2197V7.71498C812.441 3.63387 815.758 0.335449 819.863 0.335449C823.967 0.335449 827.284 3.63387 827.284 7.71498V26.2197Z" fill="#2EB67D"/>
+                            <path d="M819.863 55.7935C823.967 55.7935 827.284 59.092 827.284 63.1731C827.284 67.2542 823.967 70.5526 819.863 70.5526C815.758 70.5526 812.441 67.2542 812.441 63.1731V55.7935H819.863ZM819.863 52.1038C815.758 52.1038 812.441 48.8054 812.441 44.7243C812.441 40.6431 815.758 37.3447 819.863 37.3447H838.473C842.577 37.3447 845.895 40.6431 845.895 44.7243C845.895 48.8054 842.577 52.1038 838.473 52.1038H819.863Z" fill="#ECB22E"/>
+                        </svg>
+                    </div>
+
+                    <!-- Google -->
+                    <div class="d-flex align-items-center m-2">
+                        <svg width="130" height="34" viewBox="1271 0 211 71" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1361.3 37.3328C1361.3 47.377 1353.48 54.7784 1343.89 54.7784C1334.29 54.7784 1326.48 47.377 1326.48 37.3328C1326.48 27.2178 1334.29 19.8872 1343.89 19.8872C1353.48 19.8872 1361.3 27.2178 1361.3 37.3328ZM1353.68 37.3328C1353.68 31.0562 1349.15 26.7616 1343.89 26.7616C1338.63 26.7616 1334.1 31.0562 1334.1 37.3328C1334.1 43.5465 1338.63 47.904 1343.89 47.904C1349.15 47.904 1353.68 43.5386 1353.68 37.3328Z" fill="#EA4335"/>
+                            <path d="M1398.86 37.3328C1398.86 47.377 1391.04 54.7784 1381.45 54.7784C1371.85 54.7784 1364.04 47.377 1364.04 37.3328C1364.04 27.2257 1371.85 19.8872 1381.45 19.8872C1391.04 19.8872 1398.86 27.2178 1398.86 37.3328ZM1391.24 37.3328C1391.24 31.0562 1386.71 26.7616 1381.45 26.7616C1376.19 26.7616 1371.66 31.0562 1371.66 37.3328C1371.66 43.5465 1376.19 47.904 1381.45 47.904C1386.71 47.904 1391.24 43.5386 1391.24 37.3328Z" fill="#FBBC05"/>
+                            <path d="M1434.85 20.9412V52.2614C1434.85 65.145 1427.29 70.407 1418.36 70.407C1409.95 70.407 1404.88 64.7517 1402.97 60.1269L1409.61 57.3503C1410.79 60.1898 1413.69 63.5405 1418.35 63.5405C1424.07 63.5405 1427.62 59.9931 1427.62 53.3154V50.8063H1427.35C1425.64 52.9221 1422.36 54.7705 1418.21 54.7705C1409.53 54.7705 1401.58 47.1725 1401.58 37.3957C1401.58 27.5482 1409.53 19.8872 1418.21 19.8872C1422.35 19.8872 1425.64 21.7356 1427.35 23.7885H1427.62V20.949H1434.85V20.9412ZM1428.16 37.3957C1428.16 31.2528 1424.08 26.7616 1418.89 26.7616C1413.63 26.7616 1409.23 31.2528 1409.23 37.3957C1409.23 43.4757 1413.63 47.9039 1418.89 47.9039C1424.08 47.9039 1428.16 43.4757 1428.16 37.3957Z" fill="#4285F4"/>
+                            <path d="M1446.79 2.58276V53.7082H1439.35V2.58276H1446.79Z" fill="#34A853"/>
+                            <path d="M1475.76 43.0744L1481.67 47.0385C1479.76 49.878 1475.16 54.7703 1467.21 54.7703C1457.35 54.7703 1449.99 47.1093 1449.99 37.3247C1449.99 26.9502 1457.41 19.8792 1466.36 19.8792C1475.36 19.8792 1479.77 27.0839 1481.21 30.9773L1482 32.9594L1458.8 42.6182C1460.57 46.1183 1463.34 47.9037 1467.21 47.9037C1471.09 47.9037 1473.78 45.9846 1475.76 43.0744ZM1457.55 36.7977L1473.06 30.3245C1472.2 28.1457 1469.64 26.6277 1466.62 26.6277C1462.74 26.6277 1457.35 30.0649 1457.55 36.7977Z" fill="#EA4335"/>
+                            <path d="M1298.34 32.7942V25.3928H1323.15C1323.39 26.6827 1323.52 28.2086 1323.52 29.8604C1323.52 35.4134 1322.01 42.2799 1317.14 47.1722C1312.41 52.1274 1306.36 54.7702 1298.34 54.7702C1283.49 54.7702 1271 42.6103 1271 27.6816C1271 12.753 1283.49 0.593018 1298.34 0.593018C1306.56 0.593018 1312.41 3.83358 1316.81 8.05733L1311.62 13.28C1308.46 10.3068 1304.19 7.99441 1298.34 7.99441C1287.49 7.99441 1279.01 16.7801 1279.01 27.6816C1279.01 38.5831 1287.49 47.3689 1298.34 47.3689C1305.37 47.3689 1309.38 44.5294 1311.94 41.9496C1314.03 39.8573 1315.4 36.8685 1315.94 32.7863L1298.34 32.7942Z" fill="#4285F4"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= APPS INTEGRATION ========================= -->
+    <section class="whitespace-apps-section">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+
+                <!-- Left: App Hub Graphic -->
+                <div class="col-12 col-lg-5 text-center position-relative">
+                    <div class="app-hub-graphic">
+                        <div class="orbit-ring ring-top"></div>
+                        <div class="orbit-ring ring-left"></div>
+                        <div class="orbit-ring ring-right"></div>
+                        <div class="app-icon icon-center">
+                            <i class="fa-solid fa-chevron-up" style="transform: translateY(2px);"></i>
+                        </div>
+                        <div class="app-icon icon-gmail"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="app-icon icon-slack"><i class="fa-brands fa-slack"></i></div>
+                        <div class="app-icon icon-drive">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg" alt="Google Drive">
+                        </div>
+                        <div class="app-icon icon-cal"><i class="fa-regular fa-calendar-days"></i></div>
+                        <div class="app-icon icon-outlook"><i class="fa-solid fa-box-archive"></i></div>
+                        <div class="app-icon icon-dropbox"><i class="fa-brands fa-dropbox"></i></div>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="col-12 col-lg-7 text-start">
+                    <h2 class="whitespace-title mb-4">Work with Your Favorite Apps Using whitespace</h2>
+                    <p class="whitespace-desc mb-4">
+                        Whitespace teams up with your favorite software. Integrate with over 1000+ apps with Zapier to have all the tools you need for your project success.
+                    </p>
+                    <button class="btn btn-whitespace">
+                        Read more <span class="ms-1">→</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= TESTIMONIALS ========================= -->
+    <section class="py-5 bg-white">
+        <div class="container py-4 py-lg-5">
+            <h2 class="fw-bold mb-5 text-center text-dark" style="font-size: 2.5rem;">
+                What Our Clients <span class="highlight-underline">Says</span>
+            </h2>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Card 1 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 p-4 rounded-4 bg-white" style="box-shadow: 0 10px 30px rgba(0,0,0,0.05); min-height: 340px;">
+                        <div class="mb-4">
+                            <svg width="45" height="35" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 14C0 6.26801 6.26801 0 14 0V5C9.02944 5 5 9.02944 5 14H0Z" fill="#043873"/>
+                                <path d="M12 14C12 6.26801 18.268 0 26 0V5C21.0294 5 17 9.02944 17 14H12Z" fill="#043873"/>
+                                <path d="M0 14H10V24H0V14Z" fill="#043873"/>
+                                <path d="M12 14H22V24H12V14Z" fill="#043873"/>
+                            </svg>
+                        </div>
+                        <p class="text-dark mb-4 fs-6" style="line-height: 1.6; font-weight: 400;">
+                            Whitepace is designed as a collaboration tool for businesses that is a full project management solution.
+                        </p>
+                        <hr class="text-muted opacity-25 mt-auto mb-4">
+                        <div class="d-flex align-items-center">
+                            <img src="images/user-avatar.png" class="rounded-circle me-3" alt="Oberon Shaw" style="width: 55px; height: 55px; object-fit: cover;">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-dark">Oberon Shaw, MCH</h6>
+                                <small class="text-muted d-block" style="font-size: 0.75rem;">Head of Talent Acquisition, North America</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 p-4 rounded-4" style="background-color: #4f9cf9; min-height: 340px;">
+                        <div class="mb-4">
+                            <svg width="45" height="35" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 14C0 6.26801 6.26801 0 14 0V5C9.02944 5 5 9.02944 5 14H0Z" fill="#ffffff"/>
+                                <path d="M12 14C12 6.26801 18.268 0 26 0V5C21.0294 5 17 9.02944 17 14H12Z" fill="#ffffff"/>
+                                <path d="M0 14H10V24H0V14Z" fill="#ffffff"/>
+                                <path d="M12 14H22V24H12V14Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <p class="text-white mb-4 fs-6" style="line-height: 1.6; font-weight: 400; opacity: 0.95;">
+                            Whitepace is designed as a collaboration tool for businesses that is a full project management solution.
+                        </p>
+                        <hr class="text-white opacity-25 mt-auto mb-4">
+                        <div class="d-flex align-items-center">
+                            <img src="images/user_avatar1.png" class="rounded-circle me-3" alt="User" style="width: 55px; height: 55px; object-fit: cover;">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-white">Oberon Shaw, MCH</h6>
+                                <small class="text-white-50 d-block" style="font-size: 0.75rem;">Head of Talent Acquisition, North America</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 p-4 rounded-4" style="background-color: #4f9cf9; min-height: 340px;">
+                        <div class="mb-4">
+                            <svg width="45" height="35" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 14C0 6.26801 6.26801 0 14 0V5C9.02944 5 5 9.02944 5 14H0Z" fill="#ffffff"/>
+                                <path d="M12 14C12 6.26801 18.268 0 26 0V5C21.0294 5 17 9.02944 17 14H12Z" fill="#ffffff"/>
+                                <path d="M0 14H10V24H0V14Z" fill="#ffffff"/>
+                                <path d="M12 14H22V24H12V14Z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <p class="text-white mb-4 fs-6" style="line-height: 1.6; font-weight: 400; opacity: 0.95;">
+                            Whitepace is designed as a collaboration tool for businesses that is a full project management solution.
+                        </p>
+                        <hr class="text-white opacity-25 mt-auto mb-4">
+                        <div class="d-flex align-items-center">
+                            <img src="images/user_avatar2.png" class="rounded-circle me-3" alt="User" style="width: 55px; height: 55px; object-fit: cover;">
+                            <div>
+                                <h6 class="fw-bold mb-1 text-white">Oberon Shaw, MCH</h6>
+                                <small class="text-white-50 d-block" style="font-size: 0.75rem;">Head of Talent Acquisition, North America</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div class="d-flex justify-content-center align-items-center gap-2 mt-5">
+                <span class="rounded-circle" style="width: 8px; height: 8px; background-color: #4f9cf9; opacity: 0.5; cursor: pointer;"></span>
+                <span class="rounded-circle" style="width: 8px; height: 8px; background-color: #4f9cf9; opacity: 0.5; cursor: pointer;"></span>
+                <span class="rounded-circle" style="width: 10px; height: 10px; background-color: #043873; cursor: pointer;"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= CTA ========================= -->
+    <section class="bg-dark-blue py-5 text-center">
+        <div class="container py-4 py-lg-5">
+            <h2 class="display-4 fw-bold mb-3">Try Whitespace today</h2>
+            <p class="lead text-white-50 mb-4">Get started for free or level up workspace environments instantly.</p>
+            <button class="btn btn-custom-blue mb-4">Start Free Trial <i class="fas fa-arrow-right ms-2"></i></button>
+            <div class="d-flex justify-content-center align-items-center gap-4 text-white mt-2">
+                <svg width="34" height="34" viewBox="0 0 56 70" fill="currentColor">
+                    <path d="M46.4 39.6c-1.9-9.4 7-14.9 7-14.9s-3.5-5-9.3-6.3c-5.8-1.3-8.8.3-11.7 1.5-2.9 1.2-4.4 1.2-4.4 1.2s-4.2 0-7.3-4.4c-5.5 1.4-11.3 7.8-12.4 15.4-1.1 7.6 1.2 17.4 5.6 25 4.4 7.6 8.9 10.4 12.1 10.5 3.2.1 6.3-2.2 10.2-2.8 3.8-.6 6.1 1.4 9.9 2.4 3.7 1 5 0 9.3-3.6 4.3-3.7 8.2-14.1 8.2-14.1s-7.2-2.3-9.1-11.7z"/>
+                    <path d="M38.1 12.3C42.2 8.1 40.8 1.5 40.8 1.5s-5.8 1-9.7 5.1c-3.9 4.1-3.2 10.5-3.2 10.5s6.1-.6 10.2-4.8z"/>
+                </svg>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M0 0h11.39v11.39H0zM12.61 0H24v11.39H12.61zM0 12.61h11.39V24H0zM12.61 12.61H24V24H12.61z"/>
+                </svg>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.523 15.3l1.815 3.144a1.004 1.004 0 0 1-.365 1.373 1.01 1.01 0 0 1-1.379-.365l-1.841-3.19a9.18 9.18 0 0 1-7.506 0l-1.84 3.19a1.009 1.009 0 0 1-1.38.365 1.004 1.004 0 0 1-.365-1.373L6.477 15.3C3.109 13.431 1 9.954 1 6h22c0 3.954-2.11 7.431-5.477 9.3zM7 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================= FOOTER ========================= -->
+    <footer class="bg-dark-blue pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h5 class="fw-bold mb-3 text-white">whitespace</h5>
+                    <p class="text-white-50 small">Whitespace software manages production lifecycle tracking metrics effortlessly.</p>
+                </div>
+                <div class="col-6 col-sm-6 col-md-2">
+                    <h6 class="fw-bold text-white mb-3">Product</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Overview</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Customer Stories</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-md-2">
+                    <h6 class="fw-bold text-white mb-3">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Guides &amp; Tutorials</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-sm-6 col-md-2">
+                    <h6 class="fw-bold text-white mb-3">Company</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Media Kit</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-sm-6 col-md-3">
+                    <h6 class="fw-bold text-white mb-3">Try It Today</h6>
+                    <p class="text-white-50 small">Get started with secure sandboxed environments right now.</p>
+                    <button class="btn btn-custom-blue btn-sm w-100">Start Free <i class="fas fa-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="d-flex flex-wrap justify-content-between text-white-50 small mt-4">
+                <p class="mb-2 mb-md-0">&copy; 2026 Whitespace LLC. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-white-50">Terms</a>
+                    <a href="#" class="text-white-50">Privacy</a>
+                    <a href="#" class="text-white-50">Status</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</div><!-- /desktop-container -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
